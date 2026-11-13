@@ -24,10 +24,10 @@ export default defineGuide({
   title: 'Flood Insurance Coverage Limits 2026: Building and Contents',
   description: `Flood insurance coverage limits in 2026: ${u(L.building)} building and ${u(L.contents)} contents on a home, larger buildings, ICC, deductibles and what the owner still pays.`,
   h1: 'Flood insurance coverage limits: the most a federal policy can pay',
-  intro: `Enter the damage to the house and to its contents: the calculator applies the federal limits and the deductible and shows what stays with you.`,
+  intro: `Enter the damage to the house and to its contents: the calculator applies the federal flood insurance coverage limits and the deductible and shows what stays with you.`,
   resume: `A federal flood policy on a single-family home, a two-to-four family building, a condo unit or a residential mobile home pays at most ${u(L.building)} for the building and ${u(L.contents)} for its contents. The limits are written in 42 U.S.C. 4013(b) and 44 CFR 61.6 and have no inflation clause. A residential building of five units or more can insure up to ${u(L.otherResidentialBuilding)} on the building but still only ${u(L.contents)} on contents; a non-residential building goes to ${u(L.nonResidentialBuilding)} and ${u(L.nonResidentialContents)}. Increased Cost of Compliance coverage adds up to ${u(L.icc)} to bring a badly damaged house up to code. Each coverage has its own deductible, from ${u(D.buildingMinSmall)} up to ${u(D.residentialMax)}. Most owners buy close to the top: on ${date}, ${K.pct(POL.shareBuildingAtMax, 0)} of single-family policies carried the full building limit and ${K.pct(POL.shareWithContents, 0)} included contents. On a ${u(400000)} rebuild with ${u(150000)} of lost belongings, the policy pays ${u(big.paid)} and the owner keeps ${u(big.uncovered)}.`,
   body: (h) => `
-<h2>The limits by type of building</h2>
+<h2>Flood insurance coverage limits by type of building</h2>
 <p>The federal policy has no menu of plans. The owner picks two amounts, one for the structure and one for what is inside, each up to a ceiling fixed by ${h.src('usc_4013', 'the statute')} and repeated in ${h.src('cfr_61_6', 'the regulation')} and Table 24 of the ${h.src('fema_manual', 'Flood Insurance Manual')}. The ceiling depends on the occupancy of the building, not on its value.</p>
 ${h.table(['Building', 'Building limit', 'Contents limit'], [
   ['Single-family home, two-to-four family building, residential condo unit, residential mobile home', u(L.building), u(L.contents)],

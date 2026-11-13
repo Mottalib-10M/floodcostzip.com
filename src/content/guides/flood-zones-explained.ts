@@ -34,10 +34,10 @@ export default defineGuide({
   title: 'Flood Zones Explained 2026: A, V, X Letters and Their Cost',
   description: `Flood zones explained for 2026: what A, AE, V, VE, X, B, C and D mean on FEMA maps, the 1% yearly chance and the median bill in each zone type on ${date}.`,
   h1: 'Flood zones explained: what each letter on the map means and what it costs',
-  intro: `Pick a state and a zone type: the median single-family bill in that zone on ${date}, against the same zone in the whole country.`,
+  intro: `Pick a state and a type of flood zone: the median single-family bill in that zone on ${date}, against the same zone in the whole country.`,
   resume: `A flood zone is the letter FEMA gives an area on its Flood Insurance Rate Map. Zones starting with A or V form the Special Flood Hazard Area, land with at least a 1% chance of flooding in any year, which FEMA translates as a ${chance} chance over a 30-year mortgage. V zones add wave action on the coast. X (shaded) and B mark moderate hazard, X (unshaded) and C minimal hazard, and D an area nobody has studied. Since Risk Rating 2.0 the letter no longer sets the premium, but it still shows in the bills: on ${date}, the median single-family bill was ${K.usd(zm('A'))} in A zones, ${K.usd(zm('V'))} in V zones and ${K.usd(zm('X'))} in X, B and C zones. The low-risk letters are not dry ground either: X zones held ${K.pct(share('X'), 0)} of policies and produced ${K.pct(cShare('X'), 0)} of the single-family claims paid for floods of ${y0} to ${y1}.`,
   body: (h) => `
-<h2>Where the letters come from</h2>
+<h2>Flood zones explained: where the letters come from</h2>
 <p>Every community in the federal program has a Flood Insurance Rate Map, drawn by FEMA from river and coastal studies. The map splits the land into zones, each named by a letter or a short code defined in ${h.src('cfr_64_3', '44 CFR 64.3')}. The letters answer two questions: how often water is expected to reach the area, and whether the water arrives with breaking waves. The ${h.src('fema_zones', 'FEMA glossary')} groups them into three families: high hazard (the Special Flood Hazard Area, or SFHA), moderate hazard and minimal hazard, plus one family for land never studied.</p>
 <p>The SFHA is the area a flood with a 1% chance of being equaled or exceeded in a given year would cover. That flood is the base flood, often called the 100-year flood, a name that misleads: it can happen two years running. Over the 30 years of a typical mortgage, FEMA puts the chance of at least one such flood at ${chance}.</p>
 

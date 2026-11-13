@@ -18,7 +18,7 @@ export default defineState({
   slug: 'district-of-columbia',
   title: 'Flood Insurance Washington DC 2026: Low Bills, Small Market',
   description: `Flood insurance Washington, DC 2026: median single-family bill on ${date}, the low full-risk price, A and X zone costs, rare claims and what fees add.`,
-  intro: `The District of Columbia has ${K.num(pol.n)} single-family flood policies; the median bill was ${K.usd(pol.median)} on ${date}, among the lowest anywhere.`,
+  intro: `The District of Columbia has ${K.num(pol.n)} single-family flood insurance policies; the median bill was ${K.usd(pol.median)} on ${date}, among the lowest anywhere.`,
   resume: `In the District of Columbia, a single-family flood policy had a median yearly cost of ${K.usd(pol.median)} on ${date}, premium plus Reserve Fund Assessment, HFIAA surcharge and Federal Policy Fee, across only ${K.num(pol.n)} policies. That is far below the national median of ${K.usd(nat.median)}. The District is also almost entirely at full price: the full-risk median is ${K.usd(pol.full)}, the same as the bill, and just ${K.pct(pol.capped, 0)} of policies are still capped, so yearly increases tied to the cap barely apply. Most policies, ${K.num(z.X?.n ?? 0)} of them, are in X zones at a median ${K.usd(z.X?.median ?? 0)}; the ${K.num(z.A?.n ?? 0)} A zone policies cost ${K.usd(z.A?.median ?? 0)}. In FEMA's 2023 tables, ${K.pct(lowBand?.share ?? 0, 0)} of the District's single-family homes had a full-risk price under ${K.usd(lowBand?.hi ?? 0)}. Paid claims numbered ${K.num(st.claims?.n ?? 0)} from ${N.claimYears[0]} to ${N.claimYears[1]}, mostly small.`,
   body: (h) => `
 <h2>A low price set by FEMA's own model</h2>

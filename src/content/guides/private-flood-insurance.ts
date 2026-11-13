@@ -24,7 +24,7 @@ export default defineGuide({
   title: 'Private Flood Insurance 2026: Compared With the NFIP Path',
   description: `Private flood insurance in 2026: what lenders must accept since July 2019, what a private policy covers above ${K.usd(L.building)}, and the ${cap} federal cap it gives up.`,
   h1: 'Private flood insurance against the federal policy: what you gain and what you give up',
-  intro: 'Enter your federal bill, its full-risk price and a private quote: five years of each, side by side.',
+  intro: 'Enter your federal bill, its full-risk price and a private flood insurance quote: five years of each, side by side.',
   resume: `Private flood insurance is a policy sold by an insurer on its own terms instead of the federal Standard Flood Insurance Policy. Since ${K.day(PR.privateRuleDate)}, a lender must accept a private policy that meets the legal definition: coverage at least as broad as the federal policy, 45 days' written notice before cancellation or non-renewal, and a mortgage clause. The private share of the flood market grew from ${K.pct(PR.privateShare2018, 0)} in 2018 to ${K.pct(PR.privateShare2025, 0)} in 2025, according to the GAO. A private policy can cover a house above the federal ${K.usd(L.building)} building limit and sometimes prices a low-risk house below the federal premium. It also gives up two protections: no ${cap} yearly cap applies to its renewals, and an insurer can decline to renew. Leaving the federal program has a cost a quote does not show: the capped discount is lost, and going back means a new policy at the full-risk price. On the national median, the federal bill would reach ${K.usd(fed.rows[4].cost)} in year five.`,
   body: (h) => `
 <h2>What the law asks of a private flood policy</h2>

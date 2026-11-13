@@ -52,7 +52,7 @@ const eventRows = st.events.map((e) => [e.event, String(e.year), K.num(e.n), K.u
     <Clamp text={def.resume} lang={lang} id={`clamp-${def.slug}`} class="mb-8" />
     <Body html={def.body(helpers())} path={path} />
     <section data-chrome class="mt-10">
-      <h2 class="font-serif text-2xl font-bold text-navy-900">The {st.name} counties with the most policies</h2>
+      <h2 class="font-serif text-2xl font-bold text-navy-900">The {st.name} counties with the most flood insurance policies</h2>
       <Fragment set:html={table(['County', 'Policies', 'Median bill', 'Full-risk median', 'Still below full risk', `Renewals left at ${K.pct(K.P.caps.standard, 0)}`, 'Median bill, August 2023', `Median claim ${K.N.claimYears[0]}-${K.N.claimYears[1]}`], countyRows, `Single-family homes. OpenFEMA policies in force on ${K.day(K.N.policiesDate!)}; full-risk median: the same policies at their full-risk premium with the same assessment and fees. August 2023: FEMA's single-family table.`, ['l', 'r', 'r', 'r', 'r', 'r', 'r', 'r'])} />
       {bandRows.length > 0 && <h2 class="mt-8 font-serif text-2xl font-bold text-navy-900">Full-risk prices of {st.name} homes, band by band</h2>}
       {bandRows.length > 0 && <Fragment set:html={table(['Full risk-based price a year', 'Policies', 'Share', 'Median rebuild value'], bandRows, `FEMA, single-family policies in force on August 31, 2023 (${K.num(st.pif)} in ${st.name}).`, ['l', 'r', 'r', 'r'])} />}

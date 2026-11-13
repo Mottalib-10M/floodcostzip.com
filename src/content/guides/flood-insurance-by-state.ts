@@ -33,7 +33,7 @@ export default defineGuide({
   title: 'Flood Insurance by State 2026: Median Cost in All 50',
   description: `Flood insurance by state in 2026: the median single-family bill of each state on ${date}, the full-risk median and the yearly steps left, from FEMA files.`,
   h1: 'Flood insurance by state: the median bill in each of the 50 states and DC',
-  intro: `Pick a state: its median single-family bill on ${date}, its full-risk median, and five years of renewals from your own bill.`,
+  intro: `Pick a state: its median single-family flood insurance bill on ${date}, its full-risk median, and five years of renewals from your own bill.`,
   resume: `On ${date}, the most expensive state for a single-family flood policy was ${dear[0].name}, with a median bill of ${K.usd(dear[0].pol!.median)} a year, followed by ${dear[1].name} (${K.usd(dear[1].pol!.median)}) and ${dear[2].name} (${K.usd(dear[2].pol!.median)}). The least expensive among states with at least ${K.num(1000)} policies was ${cheap[0].name}, at ${K.usd(cheap[0].pol!.median)}. Those medians come from the federal program's own policy file and include premium, assessment, surcharge and fee. Where people buy flood insurance matters as much as what it costs: ${top5.map((s) => s.name).join(', ')} hold ${K.pct(top5Share, 0)} of all single-family policies, ${K.num(fl.pol?.n ?? 0)} in Florida alone. The gap to the full-risk price differs too: in ${farthest.name} FEMA's full-risk median is ${K.dec(gap(farthest), 1)} times the ${year} median bill, so increases have years to run, while in ${closest.name} most bills have already caught up. The calculator above applies the ${K.pct(K.P.caps.standard, 0)} yearly cap from any bill you enter.`,
   body: (h) => `
 <h2>Why one state costs more than another</h2>
