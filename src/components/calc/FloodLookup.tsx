@@ -89,7 +89,7 @@ export default function FloodLookup({ state = '', idPrefix = 'lk', methodHref }:
   return (
     <div className="rounded-xl border border-navy-200 bg-white p-4 sm:p-5">
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
-        <form className="grid content-start grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
+        <form className="grid content-start grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 lg:sticky lg:top-24 lg:self-start" onSubmit={(e) => e.preventDefault()}>
           <div className="grid grid-rows-subgrid row-span-3 content-start gap-y-0">
             <label htmlFor={`${idPrefix}-zip`} className="mb-1 block text-sm font-medium text-navy-700">ZIP code</label>
             <input id={`${idPrefix}-zip`} type="text" inputMode="numeric" autoComplete="postal-code" maxLength={5} value={zip} placeholder="e.g. 77573"

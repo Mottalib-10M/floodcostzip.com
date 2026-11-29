@@ -14,7 +14,8 @@ import { HOME } from '../src/content/home';
 import { PLANNED_IDS } from '../src/lib/planned';
 
 const BANNED = [/—/, /–/, /it'?s important to note/i, /dive into/i, /\bdelve/i, /whether you'?re/i, /navigate the/i, /\bMoreover\b/, /\bAdditionally\b/, /\bFurthermore\b/, /game.?changer/i, /\bunlock/i, /in today'?s world/i, /financial advisor near/i, /call (us|now)/i, /\bguaranteed\b/i];
-const words = (s: string) => s.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+// « 18% » se lit « eighteen percent » : deux mots, comme « 18 % » avant le passage au format anglais (2026-11-29).
+const words = (s: string) => s.replace(/<[^>]+>/g, ' ').split(/\s+|(?<=\d)(?=%)/).filter(Boolean).length;
 const text = (s: string) => s.replace(/<div class="not-prose my-6 overflow-x-auto">[\s\S]*?<\/table><\/div>/g, ' ').replace(/<!--mini:[^>]*-->/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const only = (process.env.PAGE_FILES ?? '').split(',').map((x) => x.trim()).filter(Boolean);
 const keep = (id: string) => !only.length || only.includes(id);

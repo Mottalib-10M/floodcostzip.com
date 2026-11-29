@@ -24,7 +24,7 @@ const top3 = byPol.slice(0, 3);
 const steps = (a: number, b: number) => K.glide({ current: a, full: b, cap: K.P.caps.standard, fees: K.fees('primary') }).steps;
 const zone = POL.zone as Record<string, { n: number; median: number }>;
 
-export const VALUE = `This site does better than the first Google result because it gives the flood insurance cost of your own ZIP code or county, read in the federal program's own ${year} policy files and dated, and counts the ${cap} renewals left before the full-risk price, where the first result, last updated in January 2025, gives one national average taken second-hand from a comparison site and no calculator.`;
+export const VALUE = `This site gives the flood insurance cost of your own ZIP code or county, read in the federal program's own ${year} policy files and dated, and counts the ${cap} renewals left before the full-risk price.`;
 
 export const HOME = {
   title: 'Flood Insurance Cost by ZIP Code and County, 2026 Data',

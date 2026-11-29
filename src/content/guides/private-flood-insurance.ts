@@ -7,8 +7,8 @@ const PR = K.P.program;
 const L = K.P.limits;
 const cap = K.pct(K.P.caps.standard, 0);
 const date = K.day(N.policiesDate!);
-// Worked case: the national median bill and its full-risk bill, against a private quote 15 % under the
-// federal full-risk bill that then rises 8 % a year (the calculator's default assumption).
+// Worked case: the national median bill and its full-risk bill, against a private quote 15% under the
+// federal full-risk bill that then rises 8% a year (the calculator's default assumption).
 const quote = Math.round(POL.full * 0.85);
 const pv = K.tool('private', { cur: POL.median, full: POL.full, q: quote, g: 8 });
 const fed = K.glide({ current: POL.median, full: POL.full, cap: K.P.caps.standard, fees: K.fees('primary') });
@@ -39,7 +39,7 @@ ${h.mini('coverage', { t: 'How much of a large loss the federal limits leave unc
 <p><strong>Continuous coverage.</strong> The discounts the federal program grants by law are kept only by policyholders who stay insured with it. FEMA's own legislative proposal acknowledges that someone who moves to a private policy "may not be eligible to regain their premium discounts", and the GAO wrote in October 2026 that no law had changed this as of August 2026 (${h.src('gao_2026', 'GAO-27-108012')}). For a house whose federal bill is still well below its full-risk price, that discount is the most valuable part of the policy.</p>
 <p><strong>Renewal.</strong> The federal program renews any policy whose premium is paid, as long as Congress keeps the program authorized (currently through ${K.day(PR.authorizedThrough)}). A private insurer can decline to renew after giving notice, often after a large loss in the area.</p>
 <h2>Comparing five years, not one</h2>
-<p>The calculator above adds up five years of each option. Take the national median: a federal bill of ${K.usd(POL.median)} whose full-risk bill is ${K.usd(POL.full)}. A private quote of ${K.usd(quote)}, about 15 % under the federal full-risk bill, that rises 8 % a year would cost ${K.usd(priv)} over five years, against ${K.usd(fed.total)} on the federal path. The result card reads: ${pv.label.toLowerCase()} ${pv.value}. Change the private increase you assume and the answer can flip; that assumption is yours, since no public file publishes private renewals.</p>
+<p>The calculator above adds up five years of each option. Take the national median: a federal bill of ${K.usd(POL.median)} whose full-risk bill is ${K.usd(POL.full)}. A private quote of ${K.usd(quote)}, about 15% under the federal full-risk bill, that rises 8% a year would cost ${K.usd(priv)} over five years, against ${K.usd(fed.total)} on the federal path. The result card reads: ${pv.label.toLowerCase()} ${pv.value}. Change the private increase you assume and the answer can flip; that assumption is yours, since no public file publishes private renewals.</p>
 <p>Two checks make the comparison fair: the same building and contents limits on both sides, and the same deductibles. A private quote with a ${K.usd(K.P.deductibles.residentialMax)} deductible is not comparable with a federal policy at ${K.usd(K.P.deductibles.residentialDefault)}.</p>
 <h2>Where to read the numbers</h2>
 <p>Your federal declarations page shows the Full-Risk Premium and the discounted premium you pay. The ${h.a('flood-insurance-rate-increase', 'rate increase page')} explains how far the cap still has to run, and the ${h.a('flood-insurance-coverage-limits', 'coverage limits page')} what the federal policy pays on a large loss. For a private quote, a licensed agent or an insurer can price the same house; this site sells neither and receives nothing from either.</p>

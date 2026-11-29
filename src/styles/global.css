@@ -39,6 +39,9 @@ h1, h2, h3, h4 { hyphens: auto; overflow-wrap: break-word; }
   main :not(.overflow-x-auto) > table { display: block; }
   .tableau-defile { box-shadow: inset -14px 0 12px -12px rgb(0 0 0 / .3); }
   .tableau-defile.fin { box-shadow: none; }
+  [data-indice-defilement]::before { content: attr(data-indice-defilement); display: block; position: sticky; left: 0; width: max-content; margin-bottom: .15rem; font-size: .8rem; line-height: 1.25; color: #475569; }
+  /* l'indice prend la place de la marge haute : il reste collé à son tableau (rythme ≤ 48 px, check-layout) */
+  main table[data-indice-defilement], main .overflow-x-auto[data-indice-defilement] { margin-top: .75rem; }
 }
 
 /* Aide d'un champ (RECETTE §10.3) : dans une rangée à deux champs, si le voisin de droite n'a pas
@@ -101,21 +104,18 @@ header nav[aria-label] .nav-dropdown-trigger:hover, header nav[aria-label] > div
 header nav[aria-label] > div:first-child a[hreflang], header nav[aria-label] > div:first-child a[lang] { border-color:rgba(255,255,255,.6) !important; }
 header nav[aria-label] img[src^="data:"] { background:#fff; border-radius:8px; padding:2px; }
 .nav-dropdown-panel a, #mobile-menu a, #mobile-menu button { color:#38151F !important; }
-main > div:first-child:not(:has(> nav[aria-label])) { padding-top:0 !important; }
-main > div > header:has(h1), main > div > header:has(h1) ~ :not(section,[data-outil]):has(~ [data-outil]) { box-shadow:0 0 0 100vmax #B31942; clip-path:inset(0 -100vmax); margin-bottom:0 !important; }
-main > div > header:has(h1) { background:#B31942; color:#fff; padding:1.6rem 0 1.4rem; }
-main > div > header:has(h1) ~ :not(section,[data-outil]):has(~ [data-outil]) { background:#B31942; margin-top:0 !important; margin-bottom:1rem !important; clip-path:inset(0 -100vmax -1rem) !important; }
-main > div > header:has(h1) ~ :not(section,nav,[data-outil]):has(~ [data-outil]) :is(p,span,a,label,li,time) { color:rgba(255,255,255,.92) !important; }
-main > div > header:has(h1) h1 { color:#fff !important; letter-spacing:-0.02em; }
-main > div > header:has(h1) h1 span { color:#FFFFFF !important; }
-main > div > header:has(h1) p, main > div > header:has(h1) div, main > div > header:has(h1) a, main > div > header:has(h1) time, main > div > header:has(h1) span:not(h1 span) { color:rgba(255,255,255,.92) !important; }
-main > div > header:has(h1) + nav { background:#B31942; box-shadow:0 0 0 100vmax #B31942; clip-path:inset(0 -100vmax); margin:0 !important; padding-bottom:.8rem; }
-main > div > header:has(h1) + nav, main > div > header:has(h1) + nav * { color:#fff !important; }
-main > div > header:has(h1) + nav a[class*="bg-white"] { background:#0A3161 !important; border-color:#0A3161 !important; color:#FFFFFF !important; }
-main > div > header:has(h1) + nav a[class*="bg-white"] * { color:#FFFFFF !important; }
-main > div > header:has(h1) + nav a[class*="bg-white"]:hover { background:#082A52 !important; }
-main [data-outil] , main > div > header:has(h1) + :not(nav,style,script,p,.clamp,[class*="amber"],[class*="border-l"]) , main > div > header:has(h1) + nav + * , main > div > header:has(h1) ~ astro-island:first-of-type > *:first-child { border-image:linear-gradient(#B31942 0 5.5rem, transparent 5.5rem) fill 0//0 100vmax; }
-main [data-outil] > astro-island > :first-child, main [data-outil] > div:not([class*="amber"]):first-of-type, main > div > header:has(h1) ~ astro-island:first-of-type > :first-child > :first-child { background:#fff; border-top:6px solid #0A3161 !important; border-radius:14px; box-shadow:0 14px 34px -14px rgba(0,0,0,.45); }
+/* bandeau unique (2026-11-29) : [data-bandeau] (BaseLayout) porte fil d'Ariane et titre sur toutes les pages ; la carte du simulateur garde le prolongement rouge (border-image) juste dessous */
+main [data-bandeau] { background:#B31942; }
+main [data-bandeau] header { color:#fff; padding:1.6rem 0 1.4rem; margin-bottom:0 !important; }
+main [data-bandeau] > div > div:has(> nav[aria-label]) + header { padding-top:.6rem; }
+main [data-bandeau] > div > div:has(> nav[aria-label]) :is(a,span,li,time,p) { color:#FFFFFF !important; }
+main [data-bandeau] header h1, main [data-bandeau] header h1 span { color:#fff !important; letter-spacing:-0.02em; }
+main [data-bandeau] header :is(p,div,a,time,span):not(h1 span) { color:rgba(255,255,255,.92) !important; }
+main [data-bandeau] header [class*="bg-white"], main [data-bandeau] header [class*="bg-white"] * { color:#2B0611 !important; }
+main:has([data-outil]) [data-bandeau] + div { padding-top:0 !important; }
+main [data-bandeau] + div > article > [data-outil]:first-child { margin-top:0; }
+main [data-outil] { border-image:linear-gradient(#B31942 0 5.5rem, transparent 5.5rem) fill 0//0 100vmax; }
+main [data-outil] > astro-island > :first-child, main [data-outil] > div:not([class*="amber"]):first-of-type { background:#fff; border-top:6px solid #0A3161 !important; border-radius:14px; box-shadow:0 14px 34px -14px rgba(0,0,0,.45); }
 main > div > section:nth-of-type(even), main > div > div.prose:nth-of-type(odd) { border-image:conic-gradient(#F6E3E8 0 0) fill 0//0 100vmax; padding-block:1.75rem; }
 main section h2, main .prose h2{color:#2B0611!important}main section h2::before, main .prose h2::before{content:"";display:inline-block;width:.62em;height:.62em;margin-right:.45em;border-radius:3px;background:#0A3161;vertical-align:.04em}
 main .bg-accent-50 { background:#EBEFF2 !important; border-left:6px solid #0A3161; }
@@ -128,12 +128,6 @@ main table thead th { color:#2B0611; border-bottom:3px solid #0A3161 !important;
 body > footer, footer.mt-16 { background:#2B0611 !important; border-top:5px solid #0A3161 !important; }
 body > footer *, footer.mt-16 * { color:#F1F5F9 !important; border-color:rgba(255,255,255,.18) !important; }
 body > footer a, footer.mt-16 a { color:#9DADC0 !important; }
-/* sites sans data-outil : simulateur directement dans un astro-island (carte .rechner) ou dans une section/div enveloppe */
-main > div > header:has(h1):has(~ astro-island:first-of-type > .rechner.rechner) { padding-bottom:4.5rem; }
-main > div > header:has(h1) ~ astro-island:first-of-type > .rechner.rechner { border-image:none !important; position:relative; margin-top:-3.25rem; background:#fff !important; border:1px solid #D9D2D4 !important; border-top:6px solid #0A3161 !important; border-radius:14px; box-shadow:0 14px 34px -14px rgba(0,0,0,.45); }
-main > div > header:has(h1) ~ astro-island:first-of-type > .rechner.rechner > :first-child { background:transparent !important; border-top:0 !important; box-shadow:none !important; border-radius:0; }
-main > div > header:has(h1) [class*="bg-white"], main > div > header:has(h1) [class*="bg-white"] * { color:#2B0611 !important; }
-main > div > header:has(h1) + :is(section,div):not([data-outil]) > astro-island > :first-child { background:#fff; border-top:6px solid #0A3161 !important; border-radius:14px; box-shadow:0 14px 34px -14px rgba(0,0,0,.45); }
 /* --- reprise v3 du 2026-11-25 : corrections de contraste --- */
 footer .rounded-full, footer [class*="bg-"] { background:transparent !important; border-color:rgba(255,255,255,.35) !important; }
 main :is(p,li,td,caption) a:not([class*="rounded"]):not(#z) { text-decoration-thickness:auto !important; text-underline-offset:auto !important; text-decoration-color:currentColor !important; }
@@ -146,7 +140,3 @@ body button.fixed:not(#z) { border:0 !important; border-top:4px solid #0A3161 !i
 body :is(a,div,button,aside)[class*="fixed"][class*="bottom-"]:not(nav):not(#z), body :is(a,div,button,aside)[class*="fixed"][class*="bottom-"]:not(nav):not(#z) * { background:#EEF1F6 !important; color:#2B0611 !important; }
 main table thead th:not(#z) { border-bottom-color:transparent !important; box-shadow:inset 0 -3px 0 #0A3161; }
 main :is(p,li,td,caption,span) > a:not([class*="rounded"]):not([class*="block"]):not([class*="flex"]) { padding-block:3px; }
-/* fil d'Ariane au-dessus du bandeau (pages à simulateur) : sur le bandeau, en blanc, sans bande blanche */
-main > div:has(> nav[aria-label]):has(+ div > header > h1) { background:#B31942 !important; box-shadow:0 0 0 100vmax #B31942; clip-path:inset(0 -100vmax); padding-bottom:.25rem; }
-main > div:has(> nav[aria-label]):has(+ div > header > h1) :is(a,span,li,time,p) { color:#FFFFFF !important; }
-main > div:has(> nav[aria-label]):has(+ div > header > h1) + div { padding-top:0 !important; }
