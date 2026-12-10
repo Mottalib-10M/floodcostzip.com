@@ -10,7 +10,7 @@
     "higher": 0.25
   },
   "fees": {
-    "_basis": "FEMA Flood Insurance Manual, October 2025 edition, Section 3.II.F (Tables 33 to 36), unchanged by bulletin W-26001 (December 1, 2026). Fees and surcharges are not part of the full-risk or discounted premium; the yearly cap sits inside the discounted premium.",
+    "_basis": "FEMA Flood Insurance Manual, October 2025 edition, Section 3.II.F (Tables 33 to 36), unchanged by bulletin W-26001 of June 2, 2026 (changes effective December 1, 2026). Fees and surcharges are not part of the full-risk or discounted premium; the yearly cap sits inside the discounted premium.",
     "federalPolicyFee": {
       "primary": 47,
       "other": 47

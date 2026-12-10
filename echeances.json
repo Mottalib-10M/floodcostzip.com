@@ -1,0 +1,7 @@
+[
+  {"page": "/en/", "chiffre": "Médianes par État, comté et code postal recalculées sur un extrait OpenFEMA plus récent (site : contrats au 31 juillet 2026 ; OpenFEMA republié le 2026-11-15) ; relancer scripts/build-data.py", "source": "https://www.fema.gov/openfema-data-page/nfip-redacted-policies-v3", "relireLe": "2027-03-31"},
+  {"page": "/en/nfip/", "chiffre": "Date de fin d'autorisation du NFIP (aujourd'hui 11 décembre 2026) : prolongation ou interruption", "source": "https://www.fema.gov/flood-insurance/rules-legislation/congressional-reauthorization", "relireLe": "2026-12-12"},
+  {"page": "/en/flood-insurance-rate-increase/", "chiffre": "Frais, surcharges et règles de tarification 2027 : nouveau bulletin FEMA ou nouvelle édition du Flood Insurance Manual après celle d'octobre 2025", "source": "https://www.fema.gov/flood-insurance/work-with-nfip/manuals/current et bulletins WYO de FEMA", "relireLe": "2027-01-15"},
+  {"page": "/en/flood-insurance-cost-per-month/", "chiffre": "Paiement mensuel : FEMA « will soon require » les assureurs à le proposer (fiche de juin 2026), noté « not yet offered »", "source": "FEMA, fiche NFIP Installment Payment Plans", "relireLe": "2027-01-15"},
+  {"page": "/en/average-flood-insurance-claim/", "chiffre": "Sinistres 2025 incomplets (8 167 payés, médiane 29 513 $, « more payments will be added »)", "source": "https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3", "relireLe": "2027-03-31"}
+]

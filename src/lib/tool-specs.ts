@@ -78,7 +78,7 @@ export const SPECS: Record<string, (arg?: Record<string, number | string>) => To
       return {
         label: `Single-family flood policies in ${x.n}`, value: usd(x.pol ?? x.cur), sub: `Median yearly cost of the ${formatNumber(x.polN ?? x.pif, 0)} policies in force on ${NAT.policiesDate ? longDate(NAT.policiesDate) : ''}.`,
         rows: [
-          ['Median full-risk price, same policies', usd(full), full], ['Still below their full-risk price', x.capped !== null ? pct(x.capped, 0) : 'n/a'], ['Median paid in August 2023', usd(x.cur), x.cur],
+          ['Median full-risk price, same policies', usd(full), full], ['Still below their full-risk price', x.capped !== null ? pct(x.capped, 0) : 'n/a'], ["Median paid in August 2023 (FEMA's table)", usd(x.cur), x.cur],
           ['Gap left from the bill entered', g.decrease || g.steps === 0 ? 'none' : `${renewals(g.steps)} at ${pct(P.caps.standard, 0)}`], ['Next five bills from that bill', usd(g.total)],
         ],
         note: 'Medians of single-family homes; your own premium depends on the building, not on the state.',

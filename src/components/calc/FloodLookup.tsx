@@ -103,11 +103,11 @@ export default function FloodLookup({ state = '', idPrefix = 'lk', methodHref }:
           <div className="grid grid-rows-subgrid row-span-3 sm:col-span-2"><Choice id={`${idPrefix}-use`} label="The insured home is" value={use} onChange={(v) => setUse(v as 'primary' | 'other')} options={[{ value: 'primary', label: 'Main home' }, { value: 'other', label: 'Second home or rental' }]} /></div>
         </form>
         <ResultCard label={`Median single-family flood bill, ${area.label}`} value={usd(head)}
-          sub={area.polMed ? `${formatNumber(area.polN, 0)} policies in force on ${date}, premium and fees included.` : `Median paid in August 2023 (${formatNumber(area.pif, 0)} policies); too few policies for a 2026 median.`}>
+          sub={area.polMed ? `${formatNumber(area.polN, 0)} policies in force on ${date}, premium and fees included.` : `Median paid in August 2023 (FEMA's table, ${formatNumber(area.pif, 0)} policies); too few policies for a 2026 median.`}>
           <Rows rows={[
             [area.full ? 'Median full-risk price, same policies' : 'Full-risk median (FEMA, 2023 rates)', usd(target), target],
             ...(area.full ? [['Policies still below their full-risk price', pct(area.capped, 0)] as [string, string]] : []),
-            ['Median paid in August 2023', usd(area.current), area.current],
+            ["Median paid in August 2023 (FEMA's table)", usd(area.current), area.current],
             [`Increase left from ${cur > 0 ? 'your bill' : 'the median'}`, steps],
             ['Next five bills, added up', usd(g.total)],
             [area.clN ? `Median claim paid, ${NAT.claimYears[0]} to ${NAT.claimYears[1]} (${formatNumber(area.clN, 0)} claims)` : 'Claims paid, 2016 to 2025', area.clN ? usd(area.clMed) : 'fewer than 10'],

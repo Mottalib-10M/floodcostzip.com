@@ -10,7 +10,8 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-19';
+/** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of flood insurance cost estimates built from the federal program's own policy, premium and claim records"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners turns the files the federal flood program publishes about itself into figures for one ZIP code or county: what single-family policyholders there paid in the last published snapshot, what the risk-based price is, how many 18% steps separate the two, and what claims have actually paid locally. Every number links to the spreadsheet or dataset it came from, with its date. The site sells no policy, refers no one to an agent and asks for no contact details."};
