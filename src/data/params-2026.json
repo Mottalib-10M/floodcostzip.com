@@ -143,7 +143,7 @@
     "fema_reauth": {
       "url": "https://www.fema.gov/flood-insurance/rules-legislation/congressional-reauthorization",
       "label": {
-        "en": "FEMA: NFIP congressional reauthorization"
+        "en": "FEMA: NFIP congressional reauthorization (updated December 14, 2026)"
       }
     },
     "pl_119_103": {
@@ -190,8 +190,10 @@
     }
   },
   "program": {
-    "_basis": "Public Law 119-103 (approved September 2, 2026), Sec. 139 and 106(3); FEMA congressional reauthorization page, updated September 28, 2026. fema2023RiskBasedShare: FEMA single-family cost page (updated October 23, 2025), policies in force on August 31, 2023. privateShare2018/2025, policiesApril2026 (about 4.5 million, all occupancies) and policiesPeak2010 (about 5.5 million, March 2010): GAO-27-108012, October 1, 2026.",
-    "authorizedThrough": "2026-12-11",
+    "_basis": "authorizedThrough: FEMA congressional reauthorization page, updated December 14, 2026 (extension signed December 12, 2026, to March 19, 2027; read 2026-12-17). previousAuthorizedThrough: Public Law 119-103 (approved September 2, 2026), Sec. 139 and 106(3). fema2023RiskBasedShare: FEMA single-family cost page (updated October 23, 2025), policies in force on August 31, 2023. privateShare2018/2025, policiesApril2026 (about 4.5 million, all occupancies) and policiesPeak2010 (about 5.5 million, March 2010): GAO-27-108012, October 1, 2026.",
+    "authorizedThrough": "2027-03-19",
+    "previousAuthorizedThrough": "2026-12-11",
+    "extensionSigned": "2026-12-12",
     "privateRuleDate": "2019-07-01",
     "lapseDays": 30,
     "newlyMappedMonths": 12,

@@ -18,7 +18,8 @@ describe('params read on the official texts', () => {
     expect(P.limits.contents).toBe(100000);
     expect(P.deductibles.residentialMax).toBe(10000);
     expect(P.waiting.days).toBe(30);
-    expect(P.program.authorizedThrough).toBe('2026-12-11');
+    expect(P.program.authorizedThrough).toBe('2027-03-19');
+    expect(P.program.previousAuthorizedThrough).toBe('2026-12-11');
     expect(Object.keys(P.sources).length).toBeGreaterThanOrEqual(3);
   });
   it('fixed fees and cap by use', () => {
